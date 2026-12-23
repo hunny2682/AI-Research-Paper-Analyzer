@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research AI Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>ResearchAI</h2>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+    <div class="container">
+        <h1>Ask Your Research Paper</h1>
+
+        <!-- PDF Upload Section -->
+        <div class="upload-box">
+            <h2>Upload Your Research Paper</h2>
+
+            <form action="{{ url_for('chatbot') }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="hidden" name="action" value="upload">
+
+                <input
+                    type="file"
+                    name="pdf_file"
+                    accept=".pdf"
+                    required
+                >
+
+                <button type="submit">Upload PDF</button>
+            </form>
+
+            {% if uploaded_filename %}
+                <p>Uploaded: {{ uploaded_filename }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Chat Section -->
+        <div class="chat-box">
+            {% if answer %}
+                <p><strong>AI:</strong> {{ answer }}</p>
+            {% endif %}
+        </div>
+
+        <form action="{{ url_for('chatbot') }}" method="POST">
+
+            <input type="hidden" name="action" value="ask">
+
+            <input
+                type="text"
+                name="question"
+                placeholder="Ask a question about your paper..."
+                required
+            >
+
+            <button type="submit">Send</button>
+        </form>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

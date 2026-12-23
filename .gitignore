@@ -1,0 +1,27 @@
+# API keys and environment variables
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Uploaded files
+uploads/
+
+# IDE settings
+.vscode/
+
+# Logs
+*.log
+# Database
+*.db
+*.sqlite3
+
+# Uploaded documents
+uploads/

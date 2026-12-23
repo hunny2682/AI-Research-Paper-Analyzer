@@ -1,0 +1,8 @@
+Flask
+PyMuPDF
+python-dotenv
+google-genai
+sentence-transformers
+faiss-cpu
+numpy
+Rag-tool and simple chatboat
